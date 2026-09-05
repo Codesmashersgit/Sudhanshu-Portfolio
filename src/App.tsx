@@ -5,6 +5,7 @@ import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ShowcaseSection } from './components/ShowcaseSection';
 import { FoldcraftSection } from './components/FoldcraftSection';
 
 import { ContactModal } from './components/ContactModal';
@@ -48,6 +49,9 @@ export default function App() {
 
       {/* 5. Projects Section */}
       <ProjectsSection onSelectProject={handleSelectProject} />
+
+      {/* Showcase Isometric Section */}
+      <ShowcaseSection />
 
       {/* 6. Foldcraft Landing Section */}
       <FoldcraftSection />
