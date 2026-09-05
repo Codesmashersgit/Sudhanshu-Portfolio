@@ -34,7 +34,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             <div 
               key={project.id || idx}
               onClick={() => onSelectProject(project)}
-              className="relative overflow-hidden rounded-2xl border border-white/5 group cursor-pointer h-[320px] flex flex-col transition-all duration-300 hover:-translate-y-2 hover:border-pink-500/30 hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]"
+              className="relative overflow-hidden rounded-2xl border border-white/5 group cursor-pointer h-full min-h-[420px] flex flex-col transition-all duration-300 hover:-translate-y-2 hover:border-pink-500/30 hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]"
               style={{ 
                 background: 'linear-gradient(180deg, rgba(10,10,14,1) 0%, rgba(20,12,24,1) 60%, rgba(110,20,70,0.8) 100%)'
               }}
@@ -42,18 +42,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               {/* Highlight at the very bottom */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-pink-600 to-purple-600 opacity-80" />
 
-              <div className="p-8 flex flex-col h-full z-10">
+              <div className="p-6 sm:p-8 flex flex-col h-full z-10">
                 {/* Number */}
-                <span className="text-pink-500 text-3xl font-bold mb-auto">
+                <span className="text-pink-500 text-2xl font-bold mb-6">
                   {project.id}
                 </span>
 
+                {/* Project Image */}
+                <div className="w-full aspect-[16/10] bg-black/40 rounded-xl overflow-hidden mb-6 relative border border-white/5 shadow-inner">
+                  <img 
+                    src={project.col2Image || project.col1TopImage} 
+                    alt={project.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                  />
+                  {/* Overlay glow on image hover */}
+                  <div className="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                </div>
+
                 {/* Text Content */}
-                <div className="mt-8">
-                  <h3 className="text-white text-xl font-medium mb-3">
+                <div className="mt-auto">
+                  <h3 className="text-white text-xl font-medium mb-2">
                     {project.name}
                   </h3>
-                  <p className="text-white/70 text-sm leading-relaxed line-clamp-3">
+                  <p className="text-white/70 text-sm leading-relaxed line-clamp-2">
                     {project.tagline}
                   </p>
                 </div>
