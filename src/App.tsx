@@ -5,6 +5,7 @@ import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ShowcaseSection } from './components/ShowcaseSection';
+import { FeaturedProjectsSection } from './components/FeaturedProjectsSection';
 import { FoldcraftSection } from './components/FoldcraftSection';
 
 import { ContactModal } from './components/ContactModal';
@@ -45,6 +46,9 @@ export default function App() {
 
       {/* Showcase Isometric Section (Replaced Services) */}
       <ShowcaseSection />
+
+      {/* Featured Projects Bento Grid */}
+      <FeaturedProjectsSection />
 
       {/* 5. Projects Section */}
       <ProjectsSection onSelectProject={handleSelectProject} />
